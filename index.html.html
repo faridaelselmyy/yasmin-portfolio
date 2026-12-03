@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yasmin Elselmy | Clinical Pharmacy & Modern Apothecary Portfolio</title>
+  <meta name="description" content="Creative Clinical Pharmacy portfolio of Yasmin Elselmy — Alexandria University Graduate, IPSF Research Trainee (Łódź, Poland), and Hospital Pharmacy Candidate." />
+
+  <!-- Google Fonts: Fraunces (Expressive Editorial Serif), Plus Jakarta Sans (Clean Geometric UI), Space Mono (Rx Labels & Batch Codes) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            linen: '#FAF8F5',
+            apothecary: {
+              DEFAULT: '#0E4D41',
+              dark: '#09362D',
+              light: '#176B5B',
+              sage: '#E6EFEA'
+            },
+            terracotta: {
+              DEFAULT: '#D97736',
+              light: '#FDF3EC',
+              border: '#F2C9AD'
+            },
+            ink: '#18221F',
+            slateMuted: '#53645E'
+          },
+          fontFamily: {
+            serif: ['"Fraunces"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"Space Mono"', 'monospace'],
+          },
+          boxShadow: {
+            'rx': '0 10px 30px -10px rgba(14, 77, 65, 0.12), 0 2px 6px -1px rgba(24, 34, 31, 0.05)',
+            'rx-hover': '0 18px 38px -10px rgba(14, 77, 65, 0.18), 0 4px 12px -2px rgba(24, 34, 31, 0.07)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Warm Linen & Subtle Botanical Molecular Texture */
+    body {
+      background-color: #FAF8F5;
+      color: #18221F;
+      background-image:
+        radial-gradient(rgba(14, 77, 65, 0.05) 1px, transparent 1px),
+        radial-gradient(rgba(217, 119, 54, 0.035) 1px, #FAF8F5 1px);
+      background-size: 36px 36px;
+      background-position: 0 0, 18px 18px;
+    }
+
+    /* Perforated Prescription Slip Edge */
+    .rx-perforation {
+      background-image: radial-gradient(circle at 8px 0, #FAF8F5 6px, transparent 6.5px);
+      background-size: 16px 12px;
+      background-repeat: repeat-x;
+    }
+
+    /* Gentle Floating Animation for Botanical/Molecular Watermarks */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-8px) rotate(2deg); }
+    }
+    .animate-float-slow {
+      animation: floatSlow 7s ease-in-out infinite;
+    }
+
+    /* Scroll Reveal Transitions */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Compounder Beaker Liquid Wave */
+    .beaker-fill {
+      transition: height 0.55s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.4s ease;
+    }
+
+    /* Clean Print Styles for Rx CV Export */
+    @media print {
+      .no-print { display: none !important; }
+      body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        font-size: 10.5pt;
+      }
+      .shadow-rx, .shadow-rx-hover {
+        box-shadow: none !important;
+        border: 1px solid #CBD5D1 !important;
+      }
+      section {
+        padding-top: 0.75rem !important;
+        padding-bottom: 0.75rem !important;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-apothecary selection:text-white">
+
+  <!-- Toast Notification Container (Replaces alert()) -->
+  <div id="toast-container" aria-live="polite" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Top Rx Status Ribbon -->
+  <div class="bg-apothecary text-white text-[11px] sm:text-xs font-mono py-2 px-4 text-center tracking-wide no-print">
+    <span class="inline-flex items-center gap-2">
+      <span class="w-2 h-2 rounded-full bg-terracotta animate-pulse"></span>
+      <span>DISPENSING: SAFE, PATIENT-CENTRED CLINICAL CARE • ALEXANDRIA, EGYPT • OPEN TO HOSPITAL PHARMACY ROLES</span>
+    </span>
+  </div>
+
+  <!-- Sticky Apothecary Header -->
+  <header class="sticky top-0 z-40 w-full bg-linen/90 backdrop-blur-md border-b border-apothecary/15 no-print">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+
+        <!-- Creative Apothecary Crest & Brand -->
+        <a href="#top" class="flex items-center gap-3 group focus:outline-none">
+          <div class="w-11 h-11 rounded-2xl bg-apothecary text-linen flex items-center justify-center shadow-sm group-hover:bg-terracotta transition-colors duration-300 relative overflow-hidden">
+            <!-- Custom SVG Mortar, Benzene Ring & Botanical Leaf -->
+            <svg class="w-6 h-6" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 13h16l-1.8 7.2A3 3 0 0 1 17.3 22h-6.6a3 3 0 0 1-2.9-1.8L6 13z"></path>
+              <path d="M4 13h20"></path>
+              <path d="M18.5 13L22 5.5"></path>
+              <path d="M11 13c0-3.5 2.5-6 6-6 0 3.5-2.5 6-6 6z"></path>
+            </svg>
+          </div>
+          <div>
+            <span class="font-serif text-lg sm:text-xl font-bold tracking-tight text-ink block leading-none">Yasmin Elselmy</span>
+            <span class="font-mono text-[10px] sm:text-[11px] text-apothecary tracking-widest uppercase mt-1 block">Rx // Clinical Pharmacy</span>
+          </div>
+        </a>
+
+        <!-- Navigation Links -->
+        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slateMuted">
+          <a href="#formulation" class="hover:text-apothecary transition-colors">Formulation</a>
+          <a href="#dispensary" class="hover:text-apothecary transition-colors">Dispensary</a>
+          <a href="#compounder" class="hover:text-apothecary transition-colors">Skill Compounder</a>
+          <a href="#pharmacopoeia" class="hover:text-apothecary transition-colors">Pharmacopoeia</a>
+          <a href="#consult" class="hover:text-apothecary transition-colors">Consult</a>
+        </nav>
+
+        <!-- Header Quick Actions -->
+        <div class="hidden sm:flex items-center gap-2.5">
+          <a href="https://www.linkedin.com/search/results/all/?keywords=Yasmin%20Elselmy" target="_blank" rel="noopener noreferrer" class="p-2.5 rounded-xl bg-white border border-apothecary/15 text-ink hover:text-apothecary hover:border-apothecary transition-all" title="LinkedIn: Yasmin Elselmy" aria-label="LinkedIn">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+            </svg>
+          </a>
+          <button onclick="window.print()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-apothecary text-white font-mono text-xs font-bold uppercase tracking-wider hover:bg-apothecary-dark transition-all shadow-sm active:scale-[0.98]">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <polyline points="6 9 6 2 18 2 18 9"></polyline>
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+              <rect x="6" y="14" width="12" height="8"></rect>
+            </svg>
+            <span>Print Rx CV</span>
+          </button>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" aria-label="Open Navigation" class="md:hidden p-2.5 rounded-xl bg-white border border-apothecary/15 text-ink">
+          <svg id="icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+          <svg id="icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden bg-linen border-b border-apothecary/15 px-4 pt-2 pb-5 space-y-1.5">
+      <a href="#formulation" class="mobile-link block px-3.5 py-2.5 rounded-xl font-medium text-ink hover:bg-apothecary-sage">01. Clinical Formulation</a>
+      <a href="#dispensary" class="mobile-link block px-3.5 py-2.5 rounded-xl font-medium text-ink hover:bg-apothecary-sage">02. Experience Dispensary</a>
+      <a href="#compounder" class="mobile-link block px-3.5 py-2.5 rounded-xl font-medium text-ink hover:bg-apothecary-sage">03. Skill Compounder</a>
+      <a href="#pharmacopoeia" class="mobile-link block px-3.5 py-2.5 rounded-xl font-medium text-ink hover:bg-apothecary-sage">04. Pharmacopoeia & Awards</a>
+      <a href="#consult" class="mobile-link block px-3.5 py-2.5 rounded-xl font-medium text-ink hover:bg-apothecary-sage">05. Consult & Connect</a>
+      <div class="pt-2">
+        <button onclick="window.print()" class="w-full py-2.5 rounded-xl bg-apothecary text-white font-mono text-xs font-bold uppercase tracking-wider">
+          Print / Save Rx CV
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="top" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-14 pb-24 space-y-24 sm:space-y-32">
+
+    <!-- 01. HERO SECTION: CLINICAL FORMULATION & INTERACTIVE DIGITAL RX LABEL -->
+    <section id="formulation" class="relative">
+      <!-- Floating Decorative Molecular Structure SVG -->
+      <svg class="hidden lg:block absolute -top-8 left-[46%] w-56 h-56 text-apothecary/[0.06] animate-float-slow pointer-events-none select-none" viewBox="0 0 220 220" fill="none" stroke="currentColor" stroke-width="1.4">
+        <polygon points="110,25 162,55 162,115 110,145 58,115 58,55"></polygon>
+        <circle cx="110" cy="85" r="28" stroke-dasharray="4 4"></circle>
+        <line x1="110" y1="25" x2="110" y2="5"></line>
+        <circle cx="110" cy="5" r="3" fill="currentColor"></circle>
+        <line x1="162" y1="55" x2="185" y2="42"></line>
+        <circle cx="185" cy="42" r="3" fill="currentColor"></circle>
+        <line x1="110" y1="145" x2="110" y2="175"></line>
+        <path d="M110 175 C135 170, 150 185, 138 202 C122 198, 112 188, 110 175 Z"></path>
+        <path d="M110 175 C85 170, 70 185, 82 202 C98 198, 108 188, 110 175 Z"></path>
+      </svg>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+        <!-- Left Column: Expressive Editorial Introduction -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-apothecary-sage border border-apothecary/20 text-apothecary font-mono text-xs font-bold tracking-wider">
+            <span>RX-2026 // CLINICAL PHARMACY FORMULATION</span>
+          </div>
+
+          <div class="space-y-3">
+            <h1 class="font-serif text-4xl sm:text-5xl lg:text-[3.75rem] font-bold text-ink tracking-tight leading-[1.06]">
+              Yasmin <span class="italic font-normal text-apothecary">Elselmy.</span>
+            </h1>
+            <p class="text-lg sm:text-xl font-medium text-ink/90">
+              Clinical Pharmacy Graduate <span class="text-terracotta font-bold mx-1.5">•</span> Hospital Pharmacy Candidate
+            </p>
+          </div>
+
+          <p class="text-base sm:text-[1.0625rem] leading-relaxed text-slateMuted max-w-2xl">
+            Clinical Pharmacy graduate from <strong class="font-semibold text-ink">Alexandria University</strong> seeking a hospital pharmacy position. Bringing hands-on experience in supervised medication dispensing, prescription review, and patient counselling on medication adherence—enriched by international pharmacognosy research through an <strong class="font-semibold text-ink">IPSF exchange in Poland</strong>.
+          </p>
+
+          <!-- Interactive Active Ingredients Pills -->
+          <div class="space-y-2.5 pt-1">
+            <span class="font-mono text-[11px] uppercase tracking-widest text-slateMuted block">Active Clinical Ingredients (Click to inspect):</span>
+            <div class="flex flex-wrap gap-2" id="ingredient-pills">
+              <button data-note="Evidence-based pharmacotherapy & clinical pharmacokinetics applied to optimize inpatient & outpatient regimens." class="ingredient-btn px-3.5 py-2 rounded-xl bg-white border border-apothecary/20 text-xs sm:text-sm font-medium text-ink hover:border-terracotta hover:bg-terracotta-light transition-all shadow-sm">
+                ✦ Pharmacotherapy
+              </button>
+              <button data-note="Empowering patients with clear dosage guidance, drug-interaction awareness, and practical adherence strategies." class="ingredient-btn px-3.5 py-2 rounded-xl bg-white border border-apothecary/20 text-xs sm:text-sm font-medium text-ink hover:border-terracotta hover:bg-terracotta-light transition-all shadow-sm">
+                ✦ Patient Counselling
+              </button>
+              <button data-note="International research placement at the Dept. of Pharmacognosy, Medical University of Łódź, Poland (IPSF)." class="ingredient-btn px-3.5 py-2 rounded-xl bg-white border border-apothecary/20 text-xs sm:text-sm font-medium text-ink hover:border-terracotta hover:bg-terracotta-light transition-all shadow-sm">
+                ✦ Pharmacognosy Research
+              </button>
+              <button data-note="Thorough prescription verification & supervised medication dispensing focused on patient safety." class="ingredient-btn px-3.5 py-2 rounded-xl bg-white border border-apothecary/20 text-xs sm:text-sm font-medium text-ink hover:border-terracotta hover:bg-terracotta-light transition-all shadow-sm">
+                ✦ Prescription Review
+              </button>
+            </div>
+            <div id="ingredient-readout" class="p-3.5 rounded-xl bg-apothecary-sage/75 border border-apothecary/15 text-xs sm:text-sm text-apothecary font-medium transition-all">
+              Select any active ingredient above to view clinical focus notes.
+            </div>
+          </div>
+
+          <!-- Primary CTA Buttons -->
+          <div class="flex flex-wrap items-center gap-3 pt-2 no-print">
+            <a href="#dispensary" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl bg-apothecary text-white font-semibold text-sm hover:bg-apothecary-dark transition-all shadow-rx">
+              <span>Open Experience Dispensary</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+            <a href="#consult" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-2xl bg-white border border-apothecary/25 text-ink font-semibold text-sm hover:bg-terracotta-light hover:border-terracotta transition-all">
+              <span>Write a Consult Slip</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Column: Bespoke Digital Rx Prescription Label Card -->
+        <div class="lg:col-span-5">
+          <div class="bg-white rounded-3xl border-2 border-apothecary/20 shadow-rx overflow-hidden relative">
+            <!-- Top Amber/Terracotta Pharmacy Warning Strip -->
+            <div class="bg-terracotta text-white px-6 py-2.5 flex items-center justify-between font-mono text-[11px] font-bold tracking-wider uppercase">
+              <span>Rx ONLY • HOSPITAL & CLINICAL</span>
+              <span>QTY: 1 DEDICATED PHARMACIST</span>
+            </div>
+
+            <div class="p-6 sm:p-7 space-y-5">
+              <!-- Rx Symbol & Serial -->
+              <div class="flex items-start justify-between border-b border-dashed border-apothecary/25 pb-4">
+                <div class="flex items-center gap-3">
+                  <span class="font-serif text-4xl font-bold text-apothecary leading-none">℞</span>
+                  <div>
+                    <span class="font-mono text-[10px] uppercase tracking-widest text-slateMuted block">Dispensed By</span>
+                    <span class="font-serif text-lg font-bold text-ink">Alexandria University</span>
+                  </div>
+                </div>
+                <div class="text-right font-mono">
+                  <span class="text-[10px] text-slateMuted block">BATCH NO.</span>
+                  <span class="text-xs font-bold text-apothecary">AU-2026-3.4</span>
+                </div>
+              </div>
+
+              <!-- Dosage / Sig Instructions -->
+              <div class="bg-linen rounded-2xl p-4 border border-apothecary/10 space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-terracotta">SIG / DIRECTIONS FOR USE:</span>
+                  <span class="font-mono text-[11px] text-slateMuted">TAKE DAILY</span>
+                </div>
+                <p class="text-sm text-ink font-medium leading-relaxed">
+                  Integrate into multidisciplinary hospital care teams to ensure safe medication dispensing, accurate prescription review, and empathetic patient counselling.
+                </p>
+              </div>
+
+              <!-- Toggleable Formulation Details -->
+              <div id="rx-details-default" class="grid grid-cols-2 gap-3 text-xs">
+                <div class="p-3 rounded-xl bg-apothecary-sage/60 border border-apothecary/10">
+                  <span class="font-mono text-[10px] uppercase text-slateMuted block">Current Status</span>
+                  <span class="font-semibold text-ink mt-0.5 block">Mandatory Internship</span>
+                  <span class="font-mono text-[10px] text-apothecary">Oct 2026 – Present</span>
+                </div>
+                <div class="p-3 rounded-xl bg-apothecary-sage/60 border border-apothecary/10">
+                  <span class="font-mono text-[10px] uppercase text-slateMuted block">Global Exchange</span>
+                  <span class="font-semibold text-ink mt-0.5 block">Łódź, Poland (IPSF)</span>
+                  <span class="font-mono text-[10px] text-apothecary">Pharmacognosy Lab</span>
+                </div>
+                <div class="p-3 rounded-xl bg-apothecary-sage/60 border border-apothecary/10">
+                  <span class="font-mono text-[10px] uppercase text-slateMuted block">Cumulative GPA</span>
+                  <span class="font-serif text-lg font-bold text-apothecary leading-tight">3.4 / 4.0</span>
+                </div>
+                <div class="p-3 rounded-xl bg-terracotta-light border border-terracotta-border">
+                  <span class="font-mono text-[10px] uppercase text-terracotta font-bold block">Distinctions</span>
+                  <span class="font-semibold text-ink mt-0.5 block">1st Place Taqqadam</span>
+                  <span class="font-mono text-[10px] text-slateMuted">ASPSA Top Member</span>
+                </div>
+              </div>
+
+              <!-- Alternate Side (Hidden by default, toggled via Refill/Inspect button) -->
+              <div id="rx-details-alt" class="hidden space-y-3 text-xs bg-apothecary text-white p-4 rounded-2xl">
+                <div class="font-mono text-[11px] uppercase tracking-wider text-terracotta-border font-bold">
+                  PHARMACIST VERIFICATION NOTE:
+                </div>
+                <ul class="space-y-1.5 text-linen/95">
+                  <li>• <strong>Languages:</strong> Arabic (Native), English (Excellent)</li>
+                  <li>• <strong>Location:</strong> Alexandria, Egypt</li>
+                  <li>• <strong>Direct Email:</strong> yasminihab192002@gmail.com</li>
+                  <li>• <strong>Phone:</strong> +20 10 9557 1578</li>
+                </ul>
+              </div>
+
+              <!-- Bottom Rx Barcode & Interactive Toggle -->
+              <div class="pt-2 flex items-center justify-between gap-3 border-t border-apothecary/15 no-print">
+                <!-- Decorative CSS Barcode -->
+                <div class="flex items-center gap-[2px] h-7 opacity-75" aria-hidden="true">
+                  <span class="w-[2px] h-full bg-ink"></span>
+                  <span class="w-[1px] h-full bg-ink"></span>
+                  <span class="w-[3px] h-full bg-ink"></span>
+                  <span class="w-[1px] h-full bg-ink"></span>
+                  <span class="w-[2px] h-full bg-ink"></span>
+                  <span class="w-[4px] h-full bg-ink"></span>
+                  <span class="w-[1px] h-full bg-ink"></span>
+                  <span class="w-[2px] h-full bg-ink"></span>
+                  <span class="w-[1px] h-full bg-ink"></span>
+                  <span class="w-[3px] h-full bg-ink"></span>
+                  <span class="w-[2px] h-full bg-ink"></span>
+                </div>
+
+                <button id="toggle-rx-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-apothecary-sage text-apothecary hover:bg-apothecary hover:text-white font-mono text-xs font-bold transition-colors">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                    <path d="M3 3v5h5"></path>
+                    <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path>
+                    <path d="M16 16h5v5"></path>
+                  </svg>
+                  <span id="toggle-rx-label">Flip Rx Label</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 02. EXPERIENCE DISPENSARY (INTERACTIVE TIMELINE & FILTER) -->
+    <section id="dispensary" class="reveal space-y-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 border-b border-apothecary/15 pb-6">
+        <div>
+          <span class="font-mono text-xs font-bold uppercase tracking-widest text-terracotta block mb-1.5">02 // Clinical Dossier</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ink">Experience Dispensary</h2>
+          <p class="text-sm text-slateMuted mt-1">Filter rotations, international research placements, and student leadership milestones.</p>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div role="tablist" aria-label="Filter experience" class="inline-flex flex-wrap gap-1.5 p-1.5 rounded-2xl bg-apothecary-sage/90 border border-apothecary/15 no-print">
+          <button role="tab" aria-selected="true" data-filter="all" class="dispensary-tab px-3.5 py-2 rounded-xl font-mono text-xs font-bold bg-apothecary text-white shadow-sm transition-all">
+            All Formulations (5)
+          </button>
+          <button role="tab" aria-selected="false" data-filter="clinical" class="dispensary-tab px-3.5 py-2 rounded-xl font-mono text-xs font-bold text-slateMuted hover:text-ink transition-all">
+            Hospital & Clinical
+          </button>
+          <button role="tab" aria-selected="false" data-filter="research" class="dispensary-tab px-3.5 py-2 rounded-xl font-mono text-xs font-bold text-slateMuted hover:text-ink transition-all">
+            International Research
+          </button>
+          <button role="tab" aria-selected="false" data-filter="leadership" class="dispensary-tab px-3.5 py-2 rounded-xl font-mono text-xs font-bold text-slateMuted hover:text-ink transition-all">
+            Leadership & Awards
+          </button>
+        </div>
+      </div>
+
+      <!-- Experience Cards Grid -->
+      <div class="space-y-5" id="dispensary-cards">
+
+        <!-- Card 1: Mandatory Internship Training -->
+        <article data-tags="clinical" class="dispensary-card group bg-white rounded-3xl border border-apothecary/15 p-6 sm:p-8 shadow-rx hover:shadow-rx-hover transition-all">
+          <div class="flex flex-col md:flex-row md:items-start justify-between gap-3 mb-4">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-mono text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-apothecary text-white">BATCH #01 • ACTIVE</span>
+                <span class="font-mono text-xs text-terracotta font-bold">HOSPITAL & CLINICAL ROTATION</span>
+              </div>
+              <h3 class="font-serif text-xl sm:text-2xl font-bold text-ink pt-1">Mandatory Internship Training (Internship Year)</h3>
+              <p class="text-sm font-semibold text-apothecary">Faculty of Pharmacy, Alexandria University — Alexandria, Egypt</p>
+            </div>
+            <span class="font-mono text-xs font-bold px-3.5 py-2 rounded-xl bg-apothecary-sage text-apothecary self-start whitespace-nowrap">
+              Oct 2026 – Present
+            </span>
+          </div>
+          <p class="text-sm sm:text-base text-slateMuted leading-relaxed">
+            Completing structured clinical pharmacy internship rotations following graduation, translating pharmacotherapy, clinical pharmacokinetics, drug information, and pharmaceutical care foundations into direct patient-centred clinical practice.
+          </p>
+        </article>
+
+        <!-- Card 2: IPSF Research Trainee (Poland) -->
+        <article data-tags="research clinical" class="dispensary-card group bg-white rounded-3xl border border-apothecary/15 p-6 sm:p-8 shadow-rx hover:shadow-rx-hover transition-all">
+          <div class="flex flex-col md:flex-row md:items-start justify-between gap-3 mb-4">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-mono text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-apothecary-sage text-apothecary border border-apothecary/20">EXCHANGE // PL</span>
+                <span class="font-mono text-xs text-terracotta font-bold">IPSF STUDENT EXCHANGE PROGRAMME</span>
+              </div>
+              <h3 class="font-serif text-xl sm:text-2xl font-bold text-ink pt-1">Research Trainee — Department of Pharmacognosy</h3>
+              <p class="text-sm font-semibold text-apothecary">Medical University of Łódź — Łódź, Poland</p>
+              <p class="text-xs text-slateMuted">Hosted by Polish Pharmaceutical Students' Association (PTSF) through IPSF</p>
+            </div>
+            <span class="font-mono text-xs font-bold px-3.5 py-2 rounded-xl bg-apothecary-sage text-apothecary self-start whitespace-nowrap">
+              Jun 2026 – Jul 2026
+            </span>
+          </div>
+          <ul class="space-y-2.5 text-sm sm:text-base text-slateMuted">
+            <li class="flex items-start gap-3">
+              <span class="font-mono text-xs font-bold text-terracotta mt-1">01.</span>
+              <span>Completed a research placement in the Department of Pharmacognosy at a European medical university through the International Pharmaceutical Students' Federation (IPSF) exchange programme.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="font-mono text-xs font-bold text-terracotta mt-1">02.</span>
+              <span>Adapted rapidly to an international academic and healthcare environment, collaborating with global peers and university staff in English.</span>
+            </li>
+          </ul>
+        </article>
+
+        <!-- Card 3: Community Pharmacy Trainee -->
+        <article data-tags="clinical" class="dispensary-card group bg-white rounded-3xl border border-apothecary/15 p-6 sm:p-8 shadow-rx hover:shadow-rx-hover transition-all">
+          <div class="flex flex-col md:flex-row md:items-start justify-between gap-3 mb-4">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-mono text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-apothecary-sage text-apothecary border border-apothecary/20">COMMUNITY // EG</span>
+                <span class="font-mono text-xs text-terracotta font-bold">DISPENSING & COUNSELLING</span>
+              </div>
+              <h3 class="font-serif text-xl sm:text-2xl font-bold text-ink pt-1">Community Pharmacy Trainee</h3>
+              <p class="text-sm font-semibold text-apothecary">Haseeb Pharmacy — Alexandria, Egypt</p>
+            </div>
+            <span class="font-mono text-xs font-bold px-3.5 py-2 rounded-xl bg-apothecary-sage text-apothecary self-start whitespace-nowrap">
+              Sep 2024
+            </span>
+          </div>
+          <ul class="space-y-2.5 text-sm sm:text-base text-slateMuted">
+            <li class="flex items-start gap-3">
+              <span class="font-mono text-xs font-bold text-terracotta mt-1">01.</span>
+              <span>Dispensed medications under pharmacist supervision and systematically reviewed patient prescriptions for accuracy and safety.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="font-mono text-xs font-bold text-terracotta mt-1">02.</span>
+              <span>Assisted in counselling patients on correct medication administration, dosing intervals, and sustained adherence.</span>
+            </li>
+          </ul>
+        </article>
+
+        <!-- Card 4: Committee Member, ASPSA -->
+        <article data-tags="leadership" class="dispensary-card group bg-white rounded-3xl border border-apothecary/15 p-6 sm:p-8 shadow-rx hover:shadow-rx-hover transition-all">
+          <div class="flex flex-col md:flex-row md:items-start justify-between gap-3 mb-4">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-mono text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-terracotta-light text-terracotta border border-terracotta-border">★ TOP MEMBER CERTIFICATE</span>
+                <span class="font-mono text-xs text-slateMuted font-bold">PUBLIC HEALTH & MEDIA</span>
+              </div>
+              <h3 class="font-serif text-xl sm:text-2xl font-bold text-ink pt-1">Committee Member, Pharmacy Health and Media & Publication</h3>
+              <p class="text-sm font-semibold text-apothecary">Alexandria Scientific Pharmaceutical Students' Association (ASPSA) — Alexandria, Egypt</p>
+            </div>
+            <span class="font-mono text-xs font-bold px-3.5 py-2 rounded-xl bg-apothecary-sage text-apothecary self-start whitespace-nowrap">
+              Oct 2022 – Jun 2026
+            </span>
+          </div>
+          <ul class="space-y-2.5 text-sm sm:text-base text-slateMuted">
+            <li class="flex items-start gap-3">
+              <span class="font-mono text-xs font-bold text-terracotta mt-1">01.</span>
+              <span>Participated in public health campaigns and community awareness initiatives promoting rational medicine use.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="font-mono text-xs font-bold text-terracotta mt-1">02.</span>
+              <span>Created and promoted educational content through the Media & Publication committee while supporting the organisation of student events.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="font-mono text-xs font-bold text-terracotta mt-1">★</span>
+              <span class="text-ink font-semibold">Awarded a Certificate of Appreciation as a top member of the association.</span>
+            </li>
+          </ul>
+        </article>
+
+        <!-- Card 5: Taqqadam Student Ambassador and Intern -->
+        <article data-tags="leadership" class="dispensary-card group bg-white rounded-3xl border border-apothecary/15 p-6 sm:p-8 shadow-rx hover:shadow-rx-hover transition-all">
+          <div class="flex flex-col md:flex-row md:items-start justify-between gap-3 mb-4">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-mono text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-terracotta-light text-terracotta border border-terracotta-border">★ 1ST PLACE WINNER</span>
+                <span class="font-mono text-xs text-slateMuted font-bold">AMBASSADOR & OPERATIONS</span>
+              </div>
+              <h3 class="font-serif text-xl sm:text-2xl font-bold text-ink pt-1">Taqqadam Student Ambassador and Intern</h3>
+              <p class="text-sm font-semibold text-apothecary">British Council — Alexandria, Egypt</p>
+            </div>
+            <span class="font-mono text-xs font-bold px-3.5 py-2 rounded-xl bg-apothecary-sage text-apothecary self-start whitespace-nowrap">
+              Apr 2019 – Sep 2019
+            </span>
+          </div>
+          <ul class="space-y-2.5 text-sm sm:text-base text-slateMuted">
+            <li class="flex items-start gap-3">
+              <span class="font-mono text-xs font-bold text-terracotta mt-1">★</span>
+              <span>As Taqqadam student ambassador, designed and delivered interactive activities for participants, assisted with event promotion, and <strong class="font-semibold text-ink">won 1st place in the Taqqadam Competition</strong>.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="font-mono text-xs font-bold text-terracotta mt-1">02.</span>
+              <span>As intern, assisted the Teaching Centre team with class preparation and supported the Business Operations team.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="font-mono text-xs font-bold text-terracotta mt-1">03.</span>
+              <span>Gained customer service experience and strengthened cross-cultural communication and teamwork skills.</span>
+            </li>
+          </ul>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- 03. INTERACTIVE APOTHECARY SKILL COMPOUNDER -->
+    <section id="compounder" class="reveal space-y-8">
+      <div class="border-b border-apothecary/15 pb-6">
+        <span class="font-mono text-xs font-bold uppercase tracking-widest text-terracotta block mb-1.5">03 // Interactive Formulary</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ink">Apothecary Skill Compounder</h2>
+        <p class="text-sm text-slateMuted mt-1">Select a clinical or professional vial below to compound Yasmin's core competencies.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+
+        <!-- Left: Vial Selectors -->
+        <div class="lg:col-span-5 flex flex-col justify-between gap-3.5">
+          <button data-vial="clinical" class="vial-btn text-left p-5 rounded-2xl bg-apothecary text-white border-2 border-apothecary shadow-rx transition-all">
+            <div class="flex items-center justify-between mb-1">
+              <span class="font-mono text-xs uppercase tracking-wider opacity-85">Vial 01 // Primary</span>
+              <span class="font-mono text-xs px-2 py-0.5 rounded bg-white/15">5 Core Skills</span>
+            </div>
+            <h3 class="font-serif text-xl font-bold">Clinical Pharmacy Practice</h3>
+            <p class="text-xs opacity-85 mt-1">Safe dispensing, prescription verification & adherence counselling.</p>
+          </button>
+
+          <button data-vial="research" class="vial-btn text-left p-5 rounded-2xl bg-white text-ink border-2 border-apothecary/15 hover:border-apothecary/40 shadow-rx transition-all">
+            <div class="flex items-center justify-between mb-1">
+              <span class="font-mono text-xs uppercase tracking-wider text-terracotta font-bold">Vial 02 // Scientific</span>
+              <span class="font-mono text-xs px-2 py-0.5 rounded bg-apothecary-sage text-apothecary">5 Core Skills</span>
+            </div>
+            <h3 class="font-serif text-xl font-bold">Pharmacognosy & Research</h3>
+            <p class="text-xs text-slateMuted mt-1">Natural product laboratory exposure & cross-cultural scientific exchange.</p>
+          </button>
+
+          <button data-vial="professional" class="vial-btn text-left p-5 rounded-2xl bg-white text-ink border-2 border-apothecary/15 hover:border-apothecary/40 shadow-rx transition-all">
+            <div class="flex items-center justify-between mb-1">
+              <span class="font-mono text-xs uppercase tracking-wider text-terracotta font-bold">Vial 03 // Leadership</span>
+              <span class="font-mono text-xs px-2 py-0.5 rounded bg-apothecary-sage text-apothecary">6 Core Skills</span>
+            </div>
+            <h3 class="font-serif text-xl font-bold">Leadership, Public Health & Media</h3>
+            <p class="text-xs text-slateMuted mt-1">Campaign coordination, presentation & multidisciplinary teamwork.</p>
+          </button>
+        </div>
+
+        <!-- Right: Central Compounded Beaker & Active Skill Display -->
+        <div class="lg:col-span-7 bg-white rounded-3xl border border-apothecary/15 p-6 sm:p-8 shadow-rx flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-6 border-b border-apothecary/10">
+              <div>
+                <span id="compound-code" class="font-mono text-xs font-bold text-terracotta uppercase tracking-wider">FORMULA // RX-CLINICAL-01</span>
+                <h3 id="compound-title" class="font-serif text-2xl font-bold text-ink mt-0.5">Clinical Pharmacy Practice</h3>
+              </div>
+
+              <!-- Animated SVG Mini Beaker Icon -->
+              <div class="flex items-center gap-3 bg-linen px-3.5 py-2 rounded-2xl border border-apothecary/10">
+                <div class="w-7 h-9 rounded-b-lg border-2 border-apothecary relative overflow-hidden flex items-end bg-white">
+                  <div id="beaker-liquid" class="beaker-fill w-full h-[85%] bg-apothecary/80"></div>
+                </div>
+                <div class="font-mono text-[11px]">
+                  <span class="text-slateMuted block">PURITY</span>
+                  <span class="font-bold text-apothecary">100% VERIFIED</span>
+                </div>
+              </div>
+            </div>
+
+            <p id="compound-desc" class="text-sm sm:text-base text-slateMuted leading-relaxed mb-6">
+              Grounded in hospital and community pharmacy training, ensuring every prescription is clinically evaluated and every patient understands their therapy.
+            </p>
+
+            <!-- Dynamic Skill Pills Container -->
+            <div id="compound-skills" class="flex flex-wrap gap-2.5">
+              <span class="px-4 py-2 rounded-xl bg-apothecary-sage text-apothecary font-semibold text-sm border border-apothecary/15">Prescription Review</span>
+              <span class="px-4 py-2 rounded-xl bg-apothecary-sage text-apothecary font-semibold text-sm border border-apothecary/15">Medication Dispensing (Supervised)</span>
+              <span class="px-4 py-2 rounded-xl bg-apothecary-sage text-apothecary font-semibold text-sm border border-apothecary/15">Patient Counselling</span>
+              <span class="px-4 py-2 rounded-xl bg-apothecary-sage text-apothecary font-semibold text-sm border border-apothecary/15">Medication Adherence</span>
+              <span class="px-4 py-2 rounded-xl bg-apothecary-sage text-apothecary font-semibold text-sm border border-apothecary/15">Patient-Centred Care</span>
+            </div>
+          </div>
+
+          <!-- Bilingual Fluency Footer Strip -->
+          <div class="mt-8 pt-5 border-t border-apothecary/10 flex flex-wrap items-center justify-between gap-3">
+            <span class="font-mono text-xs uppercase tracking-wider text-slateMuted">Dispensing Languages:</span>
+            <div class="flex flex-wrap gap-2">
+              <span class="font-mono text-xs font-bold px-3 py-1.5 rounded-xl bg-linen border border-apothecary/15 text-ink">Arabic (Native)</span>
+              <span class="font-mono text-xs font-bold px-3 py-1.5 rounded-xl bg-linen border border-apothecary/15 text-ink">English (Excellent)</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 04. PHARMACOPOEIA & EDUCATION -->
+    <section id="pharmacopoeia" class="reveal space-y-8">
+      <div class="border-b border-apothecary/15 pb-6">
+        <span class="font-mono text-xs font-bold uppercase tracking-widest text-terracotta block mb-1.5">04 // Academic Monograph</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ink">Pharmacopoeia, Education & Honors</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+        <!-- University Degree Card -->
+        <div class="lg:col-span-7 bg-white rounded-3xl border border-apothecary/15 p-6 sm:p-8 shadow-rx flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <span class="font-mono text-xs font-bold px-3 py-1 rounded-xl bg-apothecary-sage text-apothecary">Sep 2021 – Jun 2026</span>
+              <span class="font-mono text-xs font-bold px-3.5 py-1 rounded-xl bg-apothecary text-white">GPA: 3.4 / 4.0</span>
+            </div>
+
+            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-ink">Clinical Pharmacy</h3>
+            <p class="text-base font-semibold text-apothecary mt-1">Faculty of Pharmacy, Alexandria University</p>
+            <p class="text-sm text-slateMuted">Alexandria, Egypt</p>
+
+            <div class="mt-6 pt-5 border-t border-apothecary/10">
+              <span class="font-mono text-xs uppercase tracking-wider text-slateMuted block mb-3">Relevant Coursework (Click a subject for clinical focus):</span>
+              <div class="flex flex-wrap gap-2">
+                <button data-course="Therapeutic decision-making, disease-state management, and evidence-based treatment guidelines." class="course-btn px-3.5 py-2 rounded-xl bg-linen border border-apothecary/20 text-sm font-semibold text-ink hover:bg-apothecary hover:text-white transition-all">
+                  Pharmacotherapy
+                </button>
+                <button data-course="Individualized drug dosing, therapeutic drug monitoring (TDM), and renal/hepatic dose adjustments." class="course-btn px-3.5 py-2 rounded-xl bg-linen border border-apothecary/20 text-sm font-semibold text-ink hover:bg-apothecary hover:text-white transition-all">
+                  Clinical Pharmacokinetics
+                </button>
+                <button data-course="Mechanisms of drug action, receptor dynamics, adverse drug reactions, and contraindications." class="course-btn px-3.5 py-2 rounded-xl bg-linen border border-apothecary/20 text-sm font-semibold text-ink hover:bg-apothecary hover:text-white transition-all">
+                  Pharmacology
+                </button>
+                <button data-course="Critical literature evaluation, poison & drug inquiry resolution, and clinical reference retrieval." class="course-btn px-3.5 py-2 rounded-xl bg-linen border border-apothecary/20 text-sm font-semibold text-ink hover:bg-apothecary hover:text-white transition-all">
+                  Drug Information
+                </button>
+                <button data-course="Identifying and resolving drug-related problems (DRPs) to improve patient quality of life." class="course-btn px-3.5 py-2 rounded-xl bg-linen border border-apothecary/20 text-sm font-semibold text-ink hover:bg-apothecary hover:text-white transition-all">
+                  Pharmaceutical Care
+                </button>
+              </div>
+              <p id="course-detail" class="mt-3 text-xs sm:text-sm text-apothecary bg-apothecary-sage/60 px-3.5 py-2.5 rounded-xl border border-apothecary/10">
+                Select any coursework monograph above to inspect clinical scope.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Secondary School + Awards Shelf -->
+        <div class="lg:col-span-5 flex flex-col gap-6">
+          <!-- El Nasr Girls College -->
+          <div class="bg-white rounded-3xl border border-apothecary/15 p-6 sm:p-7 shadow-rx">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="font-mono text-xs font-bold px-3 py-1 rounded-xl bg-apothecary-sage text-apothecary">Jul 2021</span>
+              <span class="font-mono text-xs text-slateMuted">IGCSE & A-Levels</span>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-ink">El Nasr Girls College</h3>
+            <p class="text-xs text-slateMuted mb-4">Alexandria, Egypt</p>
+            <div class="space-y-2 text-xs sm:text-sm">
+              <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-linen border border-apothecary/10">
+                <span class="font-medium text-ink">IGCSE O-Levels</span>
+                <span class="font-mono font-bold text-terracotta">8 Subjects (A*)</span>
+              </div>
+              <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-linen border border-apothecary/10">
+                <span class="font-medium text-ink">A-Level Biology & Mathematics</span>
+                <span class="font-mono font-bold text-apothecary">Grade A / Grade A</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Distinctions & Awards Card -->
+          <div class="bg-terracotta-light/70 rounded-3xl border border-terracotta-border p-6 sm:p-7 shadow-rx">
+            <span class="font-mono text-[11px] font-bold uppercase tracking-widest text-terracotta block mb-3">Honors & Recognition</span>
+            <div class="space-y-3">
+              <div class="flex items-start gap-3">
+                <span class="w-7 h-7 rounded-lg bg-terracotta text-white font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">1st</span>
+                <div>
+                  <h4 class="font-serif text-base font-bold text-ink">1st Place — Taqqadam Competition</h4>
+                  <p class="text-xs text-slateMuted">British Council, Alexandria (2019)</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <span class="w-7 h-7 rounded-lg bg-apothecary text-white font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">★</span>
+                <div>
+                  <h4 class="font-serif text-base font-bold text-ink">Certificate of Appreciation (Top Member)</h4>
+                  <p class="text-xs text-slateMuted">Alexandria Scientific Pharmaceutical Students' Association (ASPSA)</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 05. CONSULT & CONNECT PRESCRIPTION SLIP -->
+    <section id="consult" class="reveal space-y-8">
+      <div class="border-b border-apothecary/15 pb-6">
+        <span class="font-mono text-xs font-bold uppercase tracking-widest text-terracotta block mb-1.5">05 // Direct Consult Slip</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ink">Connect for Hospital Pharmacy Opportunities</h2>
+      </div>
+
+      <div class="bg-white rounded-3xl border-2 border-apothecary/20 shadow-rx overflow-hidden">
+        <!-- Perforated Top Accent -->
+        <div class="h-3 bg-apothecary rx-perforation"></div>
+
+        <div class="p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+          <!-- Left: Contact Details with One-Click Copy -->
+          <div class="lg:col-span-5 space-y-5">
+            <div>
+              <span class="font-mono text-xs font-bold text-apothecary uppercase tracking-wider">CLINICAL CONTACT CARD</span>
+              <h3 class="font-serif text-2xl font-bold text-ink mt-1">Yasmin Elselmy</h3>
+              <p class="text-sm text-slateMuted mt-1">Alexandria, Egypt • Ready for hospital pharmacy roles & clinical collaborations.</p>
+            </div>
+
+            <div class="space-y-3">
+              <!-- Email -->
+              <div class="p-3.5 rounded-2xl bg-linen border border-apothecary/15 flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <span class="font-mono text-[10px] uppercase text-slateMuted block">Email</span>
+                  <a href="mailto:yasminihab192002@gmail.com" class="text-sm font-semibold text-ink hover:text-apothecary truncate block">yasminihab192002@gmail.com</a>
+                </div>
+                <button onclick="copyText('yasminihab192002@gmail.com', 'Email copied to clipboard!')" class="px-3 py-1.5 rounded-xl bg-apothecary text-white font-mono text-xs font-bold hover:bg-apothecary-dark transition-colors shrink-0 no-print">
+                  Copy
+                </button>
+              </div>
+
+              <!-- Phone -->
+              <div class="p-3.5 rounded-2xl bg-linen border border-apothecary/15 flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <span class="font-mono text-[10px] uppercase text-slateMuted block">Phone</span>
+                  <a href="tel:+201095571578" class="font-mono text-sm font-bold text-ink hover:text-apothecary block">+20 10 9557 1578</a>
+                </div>
+                <button onclick="copyText('+20 10 9557 1578', 'Phone number copied to clipboard!')" class="px-3 py-1.5 rounded-xl bg-apothecary text-white font-mono text-xs font-bold hover:bg-apothecary-dark transition-colors shrink-0 no-print">
+                  Copy
+                </button>
+              </div>
+
+              <!-- LinkedIn -->
+              <div class="p-3.5 rounded-2xl bg-linen border border-apothecary/15 flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <span class="font-mono text-[10px] uppercase text-slateMuted block">LinkedIn</span>
+                  <span class="text-sm font-semibold text-ink block">Yasmin Elselmy</span>
+                </div>
+                <a href="https://www.linkedin.com/search/results/all/?keywords=Yasmin%20Elselmy" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-apothecary-sage text-apothecary font-mono text-xs font-bold hover:bg-apothecary hover:text-white transition-colors shrink-0 no-print">
+                  Open ↗
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Prescription Note Composer -->
+          <div class="lg:col-span-7 no-print">
+            <form id="consult-form" class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="c-name" class="block font-mono text-[11px] font-bold uppercase tracking-wider text-slateMuted mb-1.5">Your Name / Title</label>
+                  <input type="text" id="c-name" required placeholder="Dr. Mona El-Sayed" class="w-full px-4 py-2.5 rounded-xl bg-linen border border-apothecary/20 text-sm text-ink focus:outline-none focus:border-apothecary" />
+                </div>
+                <div>
+                  <label for="c-org" class="block font-mono text-[11px] font-bold uppercase tracking-wider text-slateMuted mb-1.5">Hospital / Institution</label>
+                  <input type="text" id="c-org" placeholder="Alexandria University Hospitals" class="w-full px-4 py-2.5 rounded-xl bg-linen border border-apothecary/20 text-sm text-ink focus:outline-none focus:border-apothecary" />
+                </div>
+              </div>
+
+              <div>
+                <label for="c-subject" class="block font-mono text-[11px] font-bold uppercase tracking-wider text-slateMuted mb-1.5">Consultation Subject</label>
+                <input type="text" id="c-subject" required placeholder="Hospital Pharmacist Interview — Yasmin Elselmy" class="w-full px-4 py-2.5 rounded-xl bg-linen border border-apothecary/20 text-sm text-ink focus:outline-none focus:border-apothecary" />
+              </div>
+
+              <div>
+                <label for="c-message" class="block font-mono text-[11px] font-bold uppercase tracking-wider text-slateMuted mb-1.5">Clinical Notes / Message</label>
+                <textarea id="c-message" rows="3" required placeholder="Dear Yasmin, we reviewed your clinical pharmacy portfolio and would like to schedule a conversation..." class="w-full px-4 py-2.5 rounded-xl bg-linen border border-apothecary/20 text-sm text-ink focus:outline-none focus:border-apothecary resize-none"></textarea>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                <span class="font-mono text-[11px] text-slateMuted">Dispenses directly to yasminihab192002@gmail.com</span>
+                <button type="submit" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-terracotta text-white font-mono text-xs font-bold uppercase tracking-wider hover:bg-terracotta/90 transition-all shadow-sm">
+                  <span>Dispense Email</span>
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <line x1="22" y1="2" x2="11" y2="13"></line>
+                    <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                  </svg>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-apothecary/15 bg-white/80 py-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slateMuted">
+      <div class="flex items-center gap-2">
+        <span class="font-serif font-bold text-ink text-sm">Yasmin Elselmy</span>
+        <span>•</span>
+        <span>Clinical Pharmacy Graduate &amp; Hospital Pharmacy</span>
+      </div>
+      <div class="font-mono">
+        ℞ Alexandria, Egypt • Patient-Centred Pharmaceutical Care
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Portfolio Logic -->
+  <script>
+    // 1. Custom Toast Notification (No alert() calls)
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-ink text-white font-mono text-xs shadow-lg transform translate-y-2 opacity-0 transition-all duration-300';
+      toast.innerHTML = `<span class="w-2 h-2 rounded-full bg-terracotta shrink-0"></span><span>${message}</span>`;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => toast.classList.remove('translate-y-2', 'opacity-0'));
+      setTimeout(() => {
+        toast.classList.add('translate-y-2', 'opacity-0');
+        setTimeout(() => toast.remove(), 300);
+      }, 3000);
+    }
+
+    // 2. Reliable Clipboard Copy (Works in iFrames & GitHub Pages)
+    function copyText(text, msg) {
+      try {
+        const el = document.createElement('textarea');
+        el.value = text;
+        el.style.position = 'fixed';
+        el.style.opacity = '0';
+        document.body.appendChild(el);
+        el.select();
+        document.execCommand('copy');
+        document.body.removeChild(el);
+        showToast(msg || 'Copied to clipboard');
+      } catch (e) {
+        showToast('Copy value: ' + text);
+      }
+    }
+
+    // 3. Mobile Navigation Drawer
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('icon-open');
+    const iconClose = document.getElementById('icon-close');
+
+    mobileBtn.addEventListener('click', () => {
+      const hidden = mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden', !hidden);
+      iconOpen.classList.toggle('hidden', hidden);
+      iconClose.classList.toggle('hidden', !hidden);
+    });
+
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        iconOpen.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+      });
+    });
+
+    // 4. Hero Active Ingredients Interactive Readout
+    const ingredientBtns = document.querySelectorAll('.ingredient-btn');
+    const ingredientReadout = document.getElementById('ingredient-readout');
+
+    ingredientBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        ingredientBtns.forEach(b => b.classList.remove('bg-terracotta-light', 'border-terracotta', 'text-terracotta'));
+        btn.classList.add('bg-terracotta-light', 'border-terracotta', 'text-terracotta');
+        ingredientReadout.textContent = btn.getAttribute('data-note');
+      });
+    });
+
+    // 5. Digital Rx Label Flip Toggle
+    const toggleRxBtn = document.getElementById('toggle-rx-btn');
+    const rxDefault = document.getElementById('rx-details-default');
+    const rxAlt = document.getElementById('rx-details-alt');
+    const toggleRxLabel = document.getElementById('toggle-rx-label');
+    let rxFlipped = false;
+
+    toggleRxBtn.addEventListener('click', () => {
+      rxFlipped = !rxFlipped;
+      rxDefault.classList.toggle('hidden', rxFlipped);
+      rxAlt.classList.toggle('hidden', !rxFlipped);
+      toggleRxLabel.textContent = rxFlipped ? 'Show Clinical Stats' : 'Flip Rx Label';
+    });
+
+    // 6. Experience Dispensary Filter Tabs
+    const dispensaryTabs = document.querySelectorAll('.dispensary-tab');
+    const dispensaryCards = document.querySelectorAll('.dispensary-card');
+
+    dispensaryTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const filter = tab.getAttribute('data-filter');
+
+        dispensaryTabs.forEach(t => {
+          t.setAttribute('aria-selected', 'false');
+          t.classList.remove('bg-apothecary', 'text-white', 'shadow-sm');
+          t.classList.add('text-slateMuted', 'hover:text-ink');
+        });
+        tab.setAttribute('aria-selected', 'true');
+        tab.classList.add('bg-apothecary', 'text-white', 'shadow-sm');
+        tab.classList.remove('text-slateMuted', 'hover:text-ink');
+
+        dispensaryCards.forEach(card => {
+          const tags = card.getAttribute('data-tags').split(' ');
+          if (filter === 'all' || tags.includes(filter)) {
+            card.style.display = 'block';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // 7. Interactive Apothecary Skill Compounder
+    const vialData = {
+      clinical: {
+        code: 'FORMULA // RX-CLINICAL-01',
+        title: 'Clinical Pharmacy Practice',
+        desc: 'Grounded in hospital and community pharmacy training, ensuring every prescription is clinically evaluated and every patient understands their therapy.',
+        liquidHeight: '88%',
+        liquidColor: '#0E4D41',
+        skills: [
+          'Prescription Review',
+          'Medication Dispensing (Supervised)',
+          'Patient Counselling',
+          'Medication Adherence',
+          'Patient-Centred Care'
+        ]
+      },
+      research: {
+        code: 'FORMULA // RX-LAB-02',
+        title: 'Pharmacognosy & Research',
+        desc: 'International laboratory exposure at the Medical University of Łódź (Poland) through IPSF, bridging natural product research with scientific rigor.',
+        liquidHeight: '76%',
+        liquidColor: '#176B5B',
+        skills: [
+          'Pharmacognosy and Natural Product Research (Exposure)',
+          'Laboratory Practice',
+          'Scientific Communication',
+          'Cross-Cultural Communication',
+          'Adaptability'
+        ]
+      },
+      professional: {
+        code: 'FORMULA // RX-LEAD-03',
+        title: 'Leadership, Public Health & Media',
+        desc: 'Proven track record in public health campaigns with ASPSA and award-winning event facilitation with the British Council Taqqadam programme.',
+        liquidHeight: '94%',
+        liquidColor: '#D97736',
+        skills: [
+          'Communication and Presentation',
+          'Teamwork and Collaboration',
+          'Time Management and Organisation',
+          'Public Health Awareness',
+          'Event Organisation',
+          'Content Creation'
+        ]
+      }
+    };
+
+    const vialBtns = document.querySelectorAll('.vial-btn');
+    const compoundCode = document.getElementById('compound-code');
+    const compoundTitle = document.getElementById('compound-title');
+    const compoundDesc = document.getElementById('compound-desc');
+    const compoundSkills = document.getElementById('compound-skills');
+    const beakerLiquid = document.getElementById('beaker-liquid');
+
+    vialBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-vial');
+        const data = vialData[key];
+        if (!data) return;
+
+        // Style active vial button
+        vialBtns.forEach(b => {
+          b.classList.remove('bg-apothecary', 'text-white', 'border-apothecary');
+          b.classList.add('bg-white', 'text-ink', 'border-apothecary/15');
+        });
+        btn.classList.remove('bg-white', 'text-ink', 'border-apothecary/15');
+        btn.classList.add('bg-apothecary', 'text-white', 'border-apothecary');
+
+        // Update compounder card
+        compoundCode.textContent = data.code;
+        compoundTitle.textContent = data.title;
+        compoundDesc.textContent = data.desc;
+        beakerLiquid.style.height = data.liquidHeight;
+        beakerLiquid.style.backgroundColor = data.liquidColor;
+
+        compoundSkills.innerHTML = data.skills
+          .map(skill => `<span class="px-4 py-2 rounded-xl bg-apothecary-sage text-apothecary font-semibold text-sm border border-apothecary/15">${skill}</span>`)
+          .join('');
+      });
+    });
+
+    // 8. Interactive Coursework Monograph Pills
+    const courseBtns = document.querySelectorAll('.course-btn');
+    const courseDetail = document.getElementById('course-detail');
+
+    courseBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        courseBtns.forEach(b => b.classList.remove('bg-apothecary', 'text-white'));
+        btn.classList.add('bg-apothecary', 'text-white');
+        courseDetail.textContent = btn.getAttribute('data-course');
+      });
+    });
+
+    // 9. Consult Form Mailto Composer
+    document.getElementById('consult-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('c-name').value.trim();
+      const org = document.getElementById('c-org').value.trim();
+      const subject = document.getElementById('c-subject').value.trim();
+      const msg = document.getElementById('c-message').value.trim();
+
+      const body = `${msg}\n\nWarm regards,\n${name}${org ? ' — ' + org : ''}`;
+      showToast('Opening your email client for Yasmin Elselmy...');
+      window.location.href = `mailto:yasminihab192002@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    });
+
+    // 10. Scroll Reveal Observer
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
